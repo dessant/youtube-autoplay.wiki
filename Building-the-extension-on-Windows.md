@@ -33,8 +33,8 @@ build the extension for the intended browsers.
 
 ```shell
 # clone repository (replace <version>)
-git clone --depth 1 --branch v<version> https://github.com/dessant/youtube-essentials-autoplay.git
-cd youtube-essentials-autoplay
+git clone --depth 1 --branch v<version> https://github.com/dessant/youtube-autoplay.git
+cd youtube-autoplay
 
 # install dependencies
 yarn
