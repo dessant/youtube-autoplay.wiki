@@ -1,1 +1,4 @@
-Welcome to the youtube-essentials-autoplay wiki!
+### Guides
+
+- [Building the extension on Ubuntu](https://github.com/dessant/youtube-autoplay/wiki/Building-the-extension-on-Ubuntu)
+- [Building the extension on Windows](https://github.com/dessant/youtube-autoplay/wiki/Building-the-extension-on-Windows)
