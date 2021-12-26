@@ -1,4 +1,4 @@
-This guide has been tested on Windows 10 64-bit, version 1803,
+This guide has been tested on Windows 10 64-bit, version 21H1,
 with Command Prompt and PowerShell.
 
 ## Preparing the Environment
@@ -9,18 +9,17 @@ Alternatively, download and install the listed dependencies
 from their official sources.
 
 Open the console as an administrator, install
-Git, Node.js and Yarn with Chocolatey.
+Git and Node.js with Chocolatey.
 
 ```shell
-choco install git -y --version 2.24.1.2
-choco install nodejs-lts -y --version 12.13.1
-choco install yarn --ignore-dependencies -y --version 1.21.1
+choco install git -y --version 2.32.0.2
+choco install nodejs-lts -y --version 16.13.1
 ```
 
 Open the console as the current user, check the installed build dependencies.
 
 ```shell
-git --version && node --version && yarn --version
+git --version && node --version
 ```
 
 ## Building the Extension
@@ -37,16 +36,19 @@ git clone --depth 1 --branch v<version> https://github.com/dessant/youtube-autop
 cd youtube-autoplay
 
 # install dependencies
-yarn
+npm install
 
-# build for all supported browsers
-yarn build:prod:zip:all
+# build for Chrome
+npm run build:prod:zip:chrome
 
-# build for a specific browser
-# yarn build:prod:zip:chrome
-# yarn build:prod:zip:edge
-# yarn build:prod:zip:firefox
-# yarn build:prod:zip:opera
+# build for Edge
+npm run build:prod:zip:edge
+
+# build for Firefox
+npm run build:prod:zip:firefox
+
+# build for Opera
+npm run build:prod:zip:opera
 ```
 
 The extension will be in the `artifacts\<browser>` folder.
