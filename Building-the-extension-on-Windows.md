@@ -1,22 +1,23 @@
-This guide has been tested on Windows 10 64-bit, version 21H1,
+This guide has been tested on Windows 10 Pro 64-bit, version 22H2,
 with Command Prompt and PowerShell.
 
 ## Preparing the Environment
 
-The build dependencies can be installed with Chocolatey, follow
-[this](https://chocolatey.org/install) guide to set it up.
-Alternatively, download and install the listed dependencies
-from their official sources.
+The build dependencies can be installed with winget, follow
+[this](https://learn.microsoft.com/en-us/windows/package-manager/winget/)
+guide to set it up. Alternatively, download and install
+the listed dependencies from their official sources.
 
-Open the console as an administrator, install
-Git and Node.js with Chocolatey.
+Open the console as the current user, install
+Git and Node.js with winget.
 
 ```shell
-choco install git -y --version 2.32.0.2
-choco install nodejs-lts -y --version 16.13.1
+winget install -e -s winget --id Git.Git
+winget install -e -s winget --id OpenJS.NodeJS.LTS --version 18.15.0
 ```
 
-Open the console as the current user, check the installed build dependencies.
+Close and reopen the console as the current user,
+check the installed build dependencies.
 
 ```shell
 git --version && node --version
@@ -28,7 +29,7 @@ The build process consists of cloning the repository,
 installing the dependencies, and building the extension.
 
 Open the console as the current user,
-build the extension for the intended browsers.
+build the extension for the intended browser.
 
 ```shell
 # clone repository (replace <version>)
@@ -36,7 +37,7 @@ git clone --depth 1 --branch v<version> https://github.com/dessant/youtube-autop
 cd youtube-autoplay
 
 # install dependencies
-npm install
+npm install --legacy-peer-deps
 
 # build for Chrome
 npm run build:prod:zip:chrome
@@ -46,9 +47,6 @@ npm run build:prod:zip:edge
 
 # build for Firefox
 npm run build:prod:zip:firefox
-
-# build for Opera
-npm run build:prod:zip:opera
 ```
 
 The extension will be in the `artifacts\<browser>` folder.
