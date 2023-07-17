@@ -8,7 +8,7 @@ for building the extension.
 Open the console, install Git and nvm.
 
 ```shell
-sudo apt-get update && sudo apt-get install -y build-essential git
+sudo apt update && sudo apt install -y build-essential git
 
 wget -qO- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.3/install.sh | bash
 source ~/.bashrc
